@@ -5,6 +5,7 @@ import cors from 'cors';
 import { errorHandler } from "./middlewares/error.middleware.js";
 import projectRoutes from './routes/project.routes.js';
 import taskRoutes from './routes/task.routes.js';
+import cookieParser from 'cookie-parser';
 
 dotenv.config();
 
@@ -18,6 +19,7 @@ app.use(cors({
 
 app.use(express.json());         // ← parses JSON body
 app.use(express.urlencoded({ extended: true })); // ← parses form data
+app.use(cookieParser());
 
 // routes
 app.use("/api/auth", authRoutes);

@@ -1,20 +1,14 @@
-import axios from "axios";
-
-const BASE_URL = import.meta.env.VITE_API_URL;
+import {apiClient} from './apiClient';
 
 /**
  * @param {string} projectId
  * @param {string | null} [cursor]
  */
 export const getTasksByProject = async (projectId, cursor = null, limit = 2) => {
-  const token = localStorage.getItem("token");
 
-  const response = await axios.get(
-    `${BASE_URL}/tasks/${projectId}`,
+  const response = await apiClient.get(
+    `/tasks/${projectId}`,
     {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
       params : {
         ...(cursor && {cursor}),
         limit,
@@ -29,17 +23,8 @@ export const createTaskApi = async (
   projectId,
   data
 ) => {
-  const token = localStorage.getItem("token");
 
-  const response = await axios.post(
-    `${BASE_URL}/tasks/${projectId}`,
-    data,
-    {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    }
-  );
+  const response = await apiClient.post(`/tasks/${projectId}`, data);
 
   return response.data.task;
 };
@@ -48,32 +33,17 @@ export const updateTaskApi = async (
   taskId,
   data
 ) => {
-  const token = localStorage.getItem("token");
 
-  const response = await axios.patch(
-    `${BASE_URL}/tasks/${taskId}`,
-    data,
-    {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    }
-  );
+
+  const response = await apiClient.patch(`/tasks/${taskId}`, data);
 
   return response.data;
 };
 
 export const deleteTaskApi = async (taskId) => {
-  const token = localStorage.getItem("token");
 
-  const response = await axios.delete(
-    `${BASE_URL}/tasks/${taskId}`,
-    {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    }
-  );
+
+  const response = await apiClient.delete(`/tasks/${taskId}`);
 
   return response.data.task;
 };

@@ -20,6 +20,7 @@ model User {
   updatedAt    DateTime  @updatedAt
   createdAt    DateTime  @default(now())
   projects     Project[]
+  refreshTokens RefreshToken[]
 }
 
 model Project {
@@ -63,4 +64,18 @@ enum Priority {
   LOW
   MEDIUM
   HIGH
+}
+
+model RefreshToken {
+  id        String   @id @default(uuid())
+  token     String   @unique
+  familyId  String
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([familyId])
 }

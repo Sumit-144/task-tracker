@@ -2,11 +2,13 @@ import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { login } from '../api/auth';
 import { loginSchema } from '../schemas/authSchema.jsx';
+import {useAuth} from '../context/AuthContext.jsx';
 import { z } from 'zod';
 import AuthLayout from '../components/AuthLayout';
 
 const Login = () => {
   const navigate = useNavigate();
+  const { login: setAuthState } = useAuth(); // Alias to avoid naming conflict with API function. Syntax for aliasing= originalName: aliasName
   const [formData, setFormData] = useState({ email: '', password: '' });
   const [errors, setErrors] = useState({});
   const [apiError, setApiError] = useState('');
@@ -42,7 +44,7 @@ const Login = () => {
 
     try {
       const data = await login(formData);
-      localStorage.setItem('token', data.token);
+      setAuthState(data.accessToken, data.user); // Store token and user info in context
       navigate('/dashboard');
     } catch (err) {
       setApiError(err.response?.data?.message || 'Login failed. Please try again.');

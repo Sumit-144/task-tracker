@@ -1,14 +1,8 @@
-import axios from 'axios';
-
-const API_URL = import.meta.env.VITE_API_URL + '/projects';
+import {apiClient} from './apiClient';
 
 export const getProjects = async (page = 1, limit = 6) => {
-  const token = localStorage.getItem('token');
 
-  const response = await axios.get(API_URL, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
+  const response = await apiClient.get('/projects', {
     params: {page, limit},
   });
 
@@ -16,55 +10,26 @@ export const getProjects = async (page = 1, limit = 6) => {
 };
 
 export const createProject = async (projectData) => {
-    // Get the token
-    const token = localStorage.getItem('token');
     // Make the api call
-    const response = await axios.post(
-        API_URL,
-        projectData,
-        {
-            headers : {
-                Authorization : `Bearer ${token}`
-            }
-        }
-    );
+    const response = await apiClient.post('/projects', projectData);
 
     // Return the response
     return response.data
 }
 
 export const getProjectById = async (projectId) => {
-  const token = localStorage.getItem("token");
 
-  const response = await axios.get(`${API_URL}/${projectId}`, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-  });
+  const response = await apiClient.get(`/projects/${projectId}`);
 
   return response.data;
 };
 
 export const updateProject = async (projectId, projectData) => {
-  const token = localStorage.getItem("token");
-  const response = await axios.put(
-    `${API_URL}/${projectId}`,
-    projectData,
-    {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    }
-  );
+  const response = await apiClient.put(`/projects/${projectId}`, projectData);
   return response.data;
 };
 
 export const deleteProject = async (projectId) => {
-  const token = localStorage.getItem("token");
-  const response = await axios.delete(`${API_URL}/${projectId}`, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-  });
+  const response = await apiClient.delete(`/projects/${projectId}`);
   return response.data;
 };
